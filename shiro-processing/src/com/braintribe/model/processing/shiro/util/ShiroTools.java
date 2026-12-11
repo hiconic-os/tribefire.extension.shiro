@@ -15,15 +15,9 @@
 // ============================================================================
 package com.braintribe.model.processing.shiro.util;
 
-import org.apache.shiro.SecurityUtils;
-import org.apache.shiro.session.Session;
-import org.apache.shiro.subject.PrincipalCollection;
-import org.apache.shiro.subject.Subject;
-
 import com.braintribe.cfg.Configurable;
 import com.braintribe.exception.Exceptions;
 import com.braintribe.logging.Logger;
-import com.braintribe.utils.DateTools;
 import com.braintribe.utils.StringTools;
 
 import io.jsonwebtoken.Claims;
@@ -39,33 +33,6 @@ public class ShiroTools {
 	private ClassLoader moduleClassLoader;
 
 	public record TokenContent(Header header, Claims body) {
-	}
-
-	public void printUser(String source) {
-		StringBuilder sb = new StringBuilder(source + " (" + DateTools.getCurrentDateString() + ")\n\n");
-
-		Subject user = SecurityUtils.getSubject();
-		if (user != null) {
-
-			Session session = user.getSession();
-			sb.append("Session: " + session + "\n");
-			sb.append("User authenticated: " + user.isAuthenticated() + "\n");
-
-			// if (user.isAuthenticated()) {
-			PrincipalCollection principals = user.getPrincipals();
-			if (principals != null && !principals.isEmpty()) {
-				principals.forEach(p -> {
-					sb.append("Principal: " + p + " (" + p.getClass() + ")\n");
-				});
-			}
-			// } else {
-			// sb.append("not authenticated\n");
-			// }
-			sb.append(user.toString() + "\n");
-		} else {
-			sb.append("no user\n");
-		}
-		System.out.println(StringTools.asciiBoxMessage(sb.toString(), -1));
 	}
 
 	/**
